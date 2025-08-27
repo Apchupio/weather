@@ -28,4 +28,20 @@ public class User {
 
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "user")
     private List<Session> sessions;
+
+    public void addSession(Session session) {
+        sessions.add(session);
+    }
+
+    public void addLocation(Locations location) {
+        locations.add(location);
+    }
+
+    public void deleteSession(Session session) {
+
+    }
+
+    public void deleteLocation(Locations location){
+        locations.remove(location);
+    }
 }

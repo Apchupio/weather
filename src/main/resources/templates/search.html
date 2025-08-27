@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Viewer – Homepage</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <img src="/images/weather-app.png" alt="" width="30" height="24" class="d-inline-block align-text-top">
+            Weather Tracker
+        </a>
+        <div class="d-flex align-items-center">
+            <span class="navbar-text me-3" th:text="${user.getLogin()}"></span>
+            <form action="/weather/log-out/id" method="post">
+                <button class="btn btn-outline-danger" type="submit">Sign out</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<section id="page-content">
+    <div class="container mt-4">
+        <form action="/weather/search/name" method="get">
+            <div class="d-flex my-4">
+                <div class="input-group location-search-input-group me-3">
+                    <input class="form-control" type="text" name="name" placeholder="Enter location" required>
+                    <button class="btn btn-outline-secondary btn-sm clear-input-button" type="button"
+                            onclick="this.previousElementSibling.value=''">
+                        &times;
+                    </button>
+                    <button class="btn btn-outline-success">Search</button>
+                </div>
+            </div>
+        </form>
+        <div th:if="${#lists.isEmpty(locations)}">
+            <P>Локация не найдена</P>
+        </div>
+        <div th:if="${!#lists.isEmpty(locations)}">
+            <h2>Locations:</h2>
+            <div class="row">
+                <div class="col-12 col-lg-3 col-md-6 mb-4" th:each="location : ${locations}">
+                    <div class="card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <form th:action="@{/weather/search/location/add}" method="post">
+                                <h5 class="card-title" th:text="${location.name}"></h5>
+                                <p class="card-text mb-1" th:text="'Latitude: ' + ${location.latitude}"></p>
+                                <p class="card-text mb-1" th:text="'Longitude: ' + ${location.longitude}"></p>
+                                <p class="card-text mb-1" th:text="'Country: ' + ${location.country}"></p>
+                                <th:block th:if="${location.state != null}">
+                                    <p class="card-text mb-1" th:text="'State: ' + ${location.state}"></p>
+                                </th:block>
+
+                                <input type="hidden" th:name="name" th:value="${location.name}"/>
+                                <input type="hidden" th:name="latitude" th:value="${location.latitude}"/>
+                                <input type="hidden" th:name="longitude" th:value="${location.longitude}"/>
+                                <input type="hidden" th:name="country" th:value="${location.country}"/>
+                                <input type="hidden" th:name="state" th:value="${location.state}"/>
+
+                                <button type="submit" class="btn btn-primary w-100">Add</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

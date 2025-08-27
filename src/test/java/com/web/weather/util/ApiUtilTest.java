@@ -17,7 +17,7 @@ public class ApiUtilTest {
 
     @Test
     public void testGetApiKey() throws Exception {
-        String expectedApiKey = "9421047e354c54ad5955c48120d7f05f"; // Замените на ожидаемое значение
+        String expectedApiKey = "9421047e354c54ad5955c48120d7f05f";
         assertThat(apiUtil.getApiKey()).isEqualTo(expectedApiKey);
     }
 }

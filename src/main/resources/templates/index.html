@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Viewer – Homepage</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <img src="/images/weather-app.png" alt="" width="30" height="24" class="d-inline-block align-text-top">
+            Weather Tracker
+        </a>
+        <div class="d-flex align-items-center">
+            <span class="navbar-text me-3" th:text="${user.getLogin()}"></span>
+            <form action="/weather/log-out/id" method="post">
+                <button class="btn btn-outline-danger" type="submit">Sign out</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<section id="page-content">
+    <div class="container mt-4">
+        <form action="/weather/search/name" method="get">
+            <div class="d-flex my-4">
+                <div class="input-group location-search-input-group me-3">
+                    <input class="form-control" type="text" name="name" placeholder="Enter location" required>
+                    <button class="btn btn-outline-secondary btn-sm clear-input-button" type="button"
+                            onclick="this.previousElementSibling.value=''">
+                        &times;
+                    </button>
+                    <button class="btn btn-outline-success">Search</button>
+                </div>
+            </div>
+        </form>
+        <div th:if="${#lists.isEmpty(weathers)}">
+            <P>Локации еще не добавлены</P>
+        </div>
+        <div>
+            <div class="row" th:if="${!#lists.isEmpty(weathers)}">
+                <div class="col-12 col-lg-3 col-md-6 mb-4" th:each="weather : ${weathers}">
+                    <div class="card h-100 position-relative weather-card">
+                        <div class="position-absolute weather-card-delete-form">
+                            <form action="/weather/delete/location/id" method="post" class="delete-location-form">
+                                <input type="hidden" name="locationId" th:value="${weather.getLocationId()}">
+                                <button class="btn-close" aria-label="Delete" type="submit"></button>
+                            </form>
+                        </div>
+                        <img class="card-img-top img-fluid"
+                             th:src="${'https://openweathermap.org/img/wn/' + weather.getWeather().getFirst().getIcon() + '@4x.png'}"
+                             alt="Weather Icon">
+                        <div class="card-body d-flex flex-column">
+                            <h1 class="card-text" th:text="${weather.getMain().getTemperature()} + ' °C'"></h1>
+                            <h3 class="card-title"
+                                th:text="${weather.getLocationName() + ', ' + (weather.getSys() != null ? weather.getSys().getLocationCountry() : 'Unknown Country')}"></h3>
+                            <p class="card-text mb-1">Feels like <span
+                                    th:text="${weather.getMain().getFeelsLike()}"></span>°C.
+                                <span th:text="${weather.getWeather().getFirst().getDescription()}"></span>
+                            </p>
+                            <p class="card-text mb-1">Humidity <span
+                                    th:text="${weather.getMain().getHumidity()}"></span>%
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js">
+    document.addEventListener('DOMContentLoaded', function () {
+        const forms = document.querySelectorAll('.delete-location-form');
+
+        forms.forEach(form => {
+            form.addEventListener('submit', function (event) {
+                event.preventDefault(); // Предотвращаем стандартное поведение формы
+
+                // Получаем родительский элемент карточки
+                const card = form.closest('.col-12');
+
+                // Отправляем запрос на сервер для удаления (если нужно)
+                fetch(form.action, {
+                    method: 'POST',
+                    body: new URLSearchParams(new FormData(form)),
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest' // Можно добавить заголовок, если требуется
+                    }
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            // Удаляем карточку из DOM
+                            card.remove();
+                        } else {
+                            alert('Ошибка при удалении локации. Попробуйте еще раз.');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Ошибка:', error);
+                        alert('Произошла ошибка. Попробуйте еще раз.');
+                    });
+            });
+        });
+    });
+</script>
+</body>
+</html>

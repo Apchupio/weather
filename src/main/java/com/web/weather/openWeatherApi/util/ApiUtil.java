@@ -2,12 +2,12 @@ package com.web.weather.openWeatherApi.util;
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-@Component
+@Service
 public class ApiUtil {
 
     private String apiKey;

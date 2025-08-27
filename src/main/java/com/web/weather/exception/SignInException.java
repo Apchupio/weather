@@ -10,7 +10,11 @@ public class SignInException extends RuntimeException{
     private Map<String, String> fields;
 
     public SignInException(Map<String, String> fields){
-        super("Пользователя с такими данными не существует");
+        super("Неверный логин или пароль");
         this.fields = fields;
+    }
+
+    public String getField(String nameField) {
+        return fields.get(nameField);
     }
 }

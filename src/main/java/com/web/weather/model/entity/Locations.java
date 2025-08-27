@@ -4,10 +4,10 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
-
 @Entity
 @Getter
 @Setter
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class Locations {
@@ -25,4 +25,5 @@ public class Locations {
     private BigDecimal latitude;
 
     private BigDecimal longitude;
+
 }
