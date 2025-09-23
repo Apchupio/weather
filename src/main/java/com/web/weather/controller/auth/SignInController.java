@@ -1,8 +1,6 @@
 package com.web.weather.controller.auth;
 
-import com.web.weather.model.dto.request.AuthDto;
-import com.web.weather.repository.UserRepository;
-import com.web.weather.service.impl.SessionServiceImpl;
+import com.web.weather.model.dto.AuthDto;
 import com.web.weather.service.otherSevice.CookiesService;
 import com.web.weather.service.otherSevice.SignInService;
 import jakarta.servlet.http.*;

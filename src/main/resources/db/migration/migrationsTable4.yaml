@@ -1,3 +1,7 @@
+preConditions:
+  - onFail: MARK_RAN
+  - tableExists:
+      tableName: users
 databaseChangeLog:
   - changeSet:
       id: 1-create-users

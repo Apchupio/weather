@@ -1,13 +1,12 @@
 package com.web.weather.service.impl;
 
-import com.web.weather.model.dto.request.AuthDto;
+import com.web.weather.model.dto.AuthDto;
 import com.web.weather.model.entity.Session;
 import com.web.weather.model.entity.User;
 import com.web.weather.repository.SessionRepository;
 import com.web.weather.repository.UserRepository;
 import com.web.weather.service.SessionService;
 import lombok.RequiredArgsConstructor;
-import org.hibernate.annotations.DialectOverride;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 

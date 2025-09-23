@@ -1,8 +1,7 @@
 package com.web.weather.service.otherSevice;
 
 import com.web.weather.exception.SignInException;
-import com.web.weather.model.dto.request.AuthDto;
-import com.web.weather.repository.SessionRepository;
+import com.web.weather.model.dto.AuthDto;
 import com.web.weather.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

@@ -47,7 +47,6 @@ public class IndexPageController {
 
     @PostMapping("/delete/location/id")
     public String deleteLocation(@RequestParam(name = "locationId") Long locationId, HttpServletRequest request) {
-        System.out.println(locationId);
         locationService.deleteLocation(locationId, request);
         return "redirect:/weather";
     }

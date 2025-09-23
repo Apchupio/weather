@@ -1,6 +1,6 @@
 package com.web.weather.service.impl;
 
-import com.web.weather.model.dto.request.AuthDto;
+import com.web.weather.model.dto.AuthDto;
 import com.web.weather.model.entity.User;
 import com.web.weather.repository.SessionRepository;
 import com.web.weather.repository.UserRepository;

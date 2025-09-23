@@ -1,27 +1,21 @@
 package com.web.weather.service.otherSevice;
 
-import com.web.weather.model.dto.request.AuthDto;
-import com.web.weather.model.entity.Session;
+import com.web.weather.model.dto.AuthDto;
 import com.web.weather.repository.SessionRepository;
-import com.web.weather.repository.UserRepository;
 import com.web.weather.service.impl.SessionServiceImpl;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class CookiesService {
 
     private final SessionRepository sessionRepository;
-    private final UserRepository userRepository;
     private final SessionServiceImpl sessionService;
 
     public Long getUserIdFromCook(HttpServletRequest request) {

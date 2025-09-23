@@ -1,4 +1,4 @@
-package com.web.weather.model.dto.request;
+package com.web.weather.model.dto;
 
 
 import jakarta.validation.constraints.NotBlank;

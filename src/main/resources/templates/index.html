@@ -15,7 +15,7 @@
             Weather Tracker
         </a>
         <div class="d-flex align-items-center">
-            <span class="navbar-text me-3" th:text="${user.getLogin()}"></span>
+            <span class="navbar-text me-3"  th:text="${user != null ? user.getLogin() : 'Гость'}"></span>
             <form action="/weather/log-out/id" method="post">
                 <button class="btn btn-outline-danger" type="submit">Sign out</button>
             </form>

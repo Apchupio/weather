@@ -1,16 +1,15 @@
 package com.web.weather.controller.auth;
 
-import com.web.weather.model.dto.request.AuthDto;
-import com.web.weather.service.UserService;
+import com.web.weather.model.dto.AuthDto;
 import com.web.weather.service.impl.UserServiceImpl;
 import com.web.weather.service.otherSevice.SingUpService;
 import jakarta.validation.Valid;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller

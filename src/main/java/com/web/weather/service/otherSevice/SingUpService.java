@@ -3,7 +3,7 @@ package com.web.weather.service.otherSevice;
 import com.web.weather.exception.IncorrectUserDataException;
 import com.web.weather.exception.PasswordNotMatchException;
 import com.web.weather.exception.UserAlreadyExistException;
-import com.web.weather.model.dto.request.AuthDto;
+import com.web.weather.model.dto.AuthDto;
 import com.web.weather.repository.UserRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
